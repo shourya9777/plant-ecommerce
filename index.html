@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haat: handmade goods from the weekly market</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#">Haat</a>
+  <input id="search" type="search" placeholder="Search products" aria-label="Search products">
+  <button id="openCart" class="btn">Cart <span id="count">0</span></button>
+</header>
+<div class="awning" aria-hidden="true"></div>
+
+<section class="hero">
+  <h1>The weekly market, open every day.</h1>
+  <p>Pottery, textiles and pantry staples made in small batches.</p>
+  <a class="btn" href="#shop">Browse the stalls</a>
+</section>
+
+<main id="shop">
+  <div class="toolbar">
+    <div id="filters"></div>
+    <select id="sort" aria-label="Sort products">
+      <option value="">Featured</option>
+      <option value="low">Price: low to high</option>
+      <option value="high">Price: high to low</option>
+    </select>
+  </div>
+  <div id="grid"></div>
+</main>
+
+<dialog id="cart">
+  <div class="row"><h2>Your cart</h2><button id="closeCart" class="link">Close</button></div>
+  <div id="items"></div>
+  <div class="row total"><span>Total</span><strong id="total"></strong></div>
+  <form id="checkout">
+    <input name="name" placeholder="Full name" aria-label="Full name" required>
+    <input name="phone" placeholder="10-digit phone" aria-label="Phone" pattern="[0-9]{10}" required>
+    <textarea name="address" placeholder="Delivery address" aria-label="Delivery address" required></textarea>
+    <button class="btn">Place demo order</button>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<footer>Haat is a demo store. No payments are taken.</footer>
+<script src="script.js"></script>
+</body>
+</html>
